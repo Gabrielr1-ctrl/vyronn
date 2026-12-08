@@ -1,11 +1,316 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#f6f5f2">
+    <meta name="description" content="Moda masculina essencial para vestir todos os seus dias. Conheça a coleção Vyron.">
+    <title>Vyron — moda masculina para vestir com intenção</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #252522;
+            --muted: #777772;
+            --line: #e7e5df;
+            --paper: #fbfaf8;
+            --warm: #f0efeb;
+            --olive: #666b55;
+            --lime: #d9f36a;
+            --display: "Space Grotesk", sans-serif;
+            --sans: "DM Sans", sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+        button, a { color: inherit; font: inherit; }
+        button { cursor: pointer; }
+        a { text-decoration: none; }
+        .announcement { padding: 9px 16px; background: var(--ink); color: var(--lime); text-align: center; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+        .header { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 20px; border-bottom: 1px solid rgba(37,37,34,.08); background: rgba(251,250,248,.94); backdrop-filter: blur(12px); }
+        .brand { font-family: var(--display); font-size: 21px; font-weight: 700; letter-spacing: .14em; }
+        .nav { display: none; align-items: center; gap: 30px; color: #55554f; font-size: 12px; }
+        .nav a:hover, .footer a:hover { color: var(--olive); }
+        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .icon-button { position: relative; display: grid; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 50%; background: transparent; }
+        .icon-button:hover { background: var(--warm); }
+        .icon-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+        .bag-count { position: absolute; top: 1px; right: 0; display: grid; width: 16px; height: 16px; place-items: center; border-radius: 50%; background: var(--lime); color: var(--ink); font-size: 9px; font-weight: 700; }
+        .hero { display: grid; min-height: 570px; background: #deddd7; }
+        .hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px 27px 42px; }
+        .eyebrow { margin: 0 0 15px; color: var(--olive); font-size: 10px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+        .hero h1 { max-width: 390px; margin: 0; font-family: var(--display); font-size: clamp(42px, 11vw, 62px); font-weight: 700; line-height: .98; }
+        .hero-copy > p:not(.eyebrow) { max-width: 310px; margin: 18px 0 25px; color: #65655e; font-size: 14px; line-height: 1.65; }
+        .button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 13px; padding: 0 21px; border: 1px solid var(--lime); background: var(--lime); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .07em; transition: background .2s, color .2s; }
+        .button:hover { border-color: var(--ink); background: var(--ink); color: var(--lime); }
+        .button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+        .hero-image { min-height: 320px; background: #cbc9c0 url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1400&q=85") center 42% / cover no-repeat; }
+        .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 21px 20px; border-bottom: 1px solid var(--line); background: #fff; }
+        .benefit { display: flex; align-items: center; gap: 9px; padding: 9px 4px; color: #5f5f59; font-size: 10px; }
+        .benefit svg { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: var(--olive); stroke-width: 1.5; }
+        .collection { padding: 65px 20px 72px; }
+        .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; margin-bottom: 24px; }
+        .section-heading .eyebrow { margin-bottom: 9px; }
+        .section-heading h2 { margin: 0; font-family: var(--display); font-size: 31px; font-weight: 700; line-height: 1.1; }
+        .all-link { display: none; padding-bottom: 4px; border-bottom: 1px solid var(--ink); font-size: 11px; }
+        .filters { display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px 23px; padding: 0 20px 5px; scrollbar-width: none; }
+        .filters::-webkit-scrollbar { display: none; }
+        .filter { flex: 0 0 auto; padding: 9px 14px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: #686861; font-size: 10px; }
+        .filter[aria-pressed="true"] { border-color: var(--lime); background: var(--lime); color: var(--ink); font-weight: 700; }
+        .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 12px; }
+        .product { min-width: 0; }
+        .product-image { position: relative; overflow: hidden; aspect-ratio: 3 / 4; background: #eceae5; }
+        .product-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+        .product:hover .product-image img { transform: scale(1.035); }
+        .tag { position: absolute; top: 9px; left: 9px; padding: 6px 8px; background: var(--lime); color: var(--ink); font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .favorite { position: absolute; top: 7px; right: 7px; display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 50%; background: rgba(251,250,248,.9); }
+        .favorite svg { width: 17px; height: 17px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
+        .favorite[aria-pressed="true"] svg { fill: #8d5f57; stroke: #8d5f57; }
+        .quick-add { position: absolute; right: 8px; bottom: 8px; left: 8px; min-height: 38px; border: 0; background: rgba(251,250,248,.95); font-size: 10px; transition: background .2s; }
+        .quick-add:hover { background: white; }
+        .product-info { padding-top: 11px; }
+        .product-name { margin: 0; font-size: 11px; font-weight: 500; }
+        .product-detail { margin: 5px 0 8px; color: var(--muted); font-size: 9px; }
+        .price { font-size: 11px; font-weight: 600; }
+        .old-price { margin-left: 6px; color: #999991; font-size: 10px; font-weight: 400; text-decoration: line-through; }
+        .story { display: grid; background: var(--ink); color: #f7f6f2; }
+        .story-image { min-height: 310px; background: #d7d5cc url("https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=85") center 38% / cover no-repeat; }
+        .story-copy { padding: 40px 24px 45px; }
+        .story-copy h2 { max-width: 350px; margin: 0; font-family: var(--display); font-size: 34px; font-weight: 700; line-height: 1.05; }
+        .story .eyebrow { color: var(--lime); }
+        .story-copy p:not(.eyebrow) { max-width: 360px; margin: 15px 0 23px; color: #c3c3bc; font-size: 12px; line-height: 1.8; }
+        .text-link { display: inline-block; padding-bottom: 5px; border-bottom: 1px solid var(--lime); color: var(--lime); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+        .newsletter { display: flex; flex-direction: column; align-items: flex-start; padding: 57px 22px; background: #f5f4f0; }
+        .newsletter h2 { margin: 0; font-family: var(--display); font-size: 29px; font-weight: 700; }
+        .newsletter p { margin: 9px 0 19px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+        .newsletter-form { display: flex; width: 100%; max-width: 430px; border-bottom: 1px solid #96968d; }
+        .newsletter-form input { width: 100%; min-width: 0; padding: 13px 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 11px; }
+        .newsletter-form button { padding: 0 3px 0 12px; border: 0; background: transparent; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+        .form-message { min-height: 15px; margin-top: 8px; color: var(--olive); font-size: 10px; }
+        .footer { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 20px; padding: 37px 22px; background: #292a26; color: #f7f6f2; }
+        .footer-brand { grid-column: 1 / -1; }
+        .footer-brand strong { font-size: 18px; letter-spacing: .2em; }
+        .footer-brand p { max-width: 250px; margin: 10px 0 0; color: #c0c0b9; font-size: 10px; line-height: 1.7; }
+        .footer h3 { margin: 0 0 12px; color: #b6b7aa; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+        .footer-links { display: flex; flex-direction: column; gap: 9px; font-size: 10px; }
+        .copyright { grid-column: 1 / -1; padding-top: 17px; border-top: 1px solid #44453f; color: #aaa9a1; font-size: 9px; }
+        .toast { position: fixed; z-index: 10; right: 16px; bottom: 18px; left: 16px; max-width: 360px; margin: auto; padding: 14px 18px; transform: translateY(20px); border: 1px solid var(--line); background: #fff; box-shadow: 0 8px 30px #25252218; opacity: 0; pointer-events: none; font-size: 11px; transition: opacity .2s, transform .2s; }
+        .toast.visible { transform: translateY(0); opacity: 1; }
+        .reveal-ready .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+        .reveal-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+        @media (min-width: 700px) {
+            .header { height: 76px; padding: 0 6vw; }
+            .nav { display: flex; }
+            .hero { min-height: 540px; grid-template-columns: .88fr 1.12fr; }
+            .hero-copy { padding: 60px 5vw 60px 8vw; }
+            .hero h1 { font-size: clamp(56px, 6vw, 78px); }
+            .hero-image { min-height: 540px; }
+            .benefits { grid-template-columns: repeat(4, 1fr); padding: 18px 7vw; }
+            .benefit { justify-content: center; font-size: 11px; }
+            .collection { padding: 85px 7vw 100px; }
+            .section-heading h2 { font-size: 39px; }
+            .all-link { display: block; }
+            .filters { margin: 0 0 30px; padding: 0; }
+            .products { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 18px; }
+            .product-name, .price { font-size: 12px; }
+            .story { grid-template-columns: 1fr 1fr; }
+            .story-image { min-height: 500px; }
+            .story-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 70px 9vw; }
+            .story-copy h2 { font-size: 43px; }
+            .newsletter { align-items: center; padding: 75px 25px; text-align: center; }
+            .newsletter p { margin-bottom: 23px; }
+            .footer { grid-template-columns: 1.5fr 1fr 1fr 1fr; padding: 50px 7vw 25px; }
+            .footer-brand { grid-column: auto; }
+            .copyright { margin-top: 10px; }
+        }
+
+        @media (min-width: 1100px) {
+            .header { padding: 0 8vw; }
+            .hero { min-height: 620px; }
+            .hero-image { min-height: 620px; }
+            .collection { padding-right: 10vw; padding-left: 10vw; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+            .reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
 </head>
 <body>
-    
+    <div class="announcement">Frete grátis a partir de R$ 350 · primeira troca por nossa conta</div>
+    <header class="header">
+        <a class="brand" href="#inicio" aria-label="Vyron, início">VYRON</a>
+        <nav class="nav" aria-label="Navegação principal">
+            <a href="#colecao">Drops</a>
+            <a href="#colecao" data-category-link="Roupas">Vestuário</a>
+            <a href="#colecao" data-category-link="Acessórios">Acessórios</a>
+            <a href="#sobre">Sobre a Vyron</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-button" type="button" aria-label="Ver favoritos" title="Favoritos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg>
+            </button>
+            <button class="icon-button" type="button" aria-label="Sacola de compras" title="Sacola">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+                <span class="bag-count" aria-live="polite">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-copy">
+                <p class="eyebrow">Drop 01 · essenciais masculinos</p>
+                <h1>Vista sua<br>atitude.</h1>
+                <p>Modelagens atuais, conforto de verdade e versatilidade para usar do seu jeito.</p>
+                <a class="button" href="#colecao">Ver o drop <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+            </div>
+            <div class="hero-image" role="img" aria-label="Jaqueta masculina em tom neutro"></div>
+        </section>
+
+        <section class="benefits" aria-label="Vantagens Vyron">
+            <div class="benefit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/></svg>Envio cuidadoso para todo o Brasil</div>
+            <div class="benefit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.8 7.7 7 10 4.2-2.3 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Compra segura e protegida</div>
+            <div class="benefit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><path d="m16 15 3 3 3-3"/></svg>Troca fácil em até 30 dias</div>
+            <div class="benefit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8.5c0 5-8 9.5-8 9.5S4 13.5 4 8.5a4 4 0 0 1 8-1.5 4 4 0 0 1 8 1.5Z"/></svg>Feito para durar, pensado para você</div>
+        </section>
+
+        <section class="collection" id="colecao">
+            <div class="section-heading">
+                <div><p class="eyebrow">Drop 01 / seleção Vyron</p><h2>Seu próximo look começa aqui.</h2></div>
+                <a class="all-link" href="#produtos">Ver todos os produtos</a>
+            </div>
+            <div class="filters" role="group" aria-label="Filtrar produtos por categoria">
+                <button class="filter" type="button" aria-pressed="true" data-filter="Todos">Tudo</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="Roupas">Roupas</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="Acessórios">Acessórios</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="Novidades">Novidades</button>
+            </div>
+            <div class="products" id="produtos">
+                <article class="product" data-category="Roupas" data-new="true">
+                    <div class="product-image"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Jaqueta masculina estruturada em tom terroso" loading="lazy"><span class="tag">Novo</span><button class="favorite" type="button" aria-label="Adicionar Jaqueta Serra aos favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg></button><button class="quick-add" type="button" data-name="Jaqueta Serra">Adicionar à sacola</button></div>
+                    <div class="product-info"><h3 class="product-name">Jaqueta Serra</h3><p class="product-detail">Algodão encorpado · Terracota</p><span class="price">R$ 389,00</span></div>
+                </article>
+                <article class="product" data-category="Roupas" data-new="false">
+                    <div class="product-image"><img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80" alt="Camisa masculina clara de corte amplo" loading="lazy"><button class="favorite" type="button" aria-label="Adicionar Camisa Horizonte aos favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg></button><button class="quick-add" type="button" data-name="Camisa Horizonte">Adicionar à sacola</button></div>
+                    <div class="product-info"><h3 class="product-name">Camisa Horizonte</h3><p class="product-detail">Linho misto · Off-white</p><span class="price">R$ 249,00</span></div>
+                </article>
+                <article class="product" data-category="Acessórios" data-new="true">
+                    <div class="product-image"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Mochila masculina para o dia a dia" loading="lazy"><span class="tag">Novo</span><button class="favorite" type="button" aria-label="Adicionar Mochila Urbana aos favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg></button><button class="quick-add" type="button" data-name="Mochila Urbana">Adicionar à sacola</button></div>
+                    <div class="product-info"><h3 class="product-name">Mochila Urbana</h3><p class="product-detail">Lona resistente · Verde oliva</p><span class="price">R$ 459,00</span></div>
+                </article>
+                <article class="product" data-category="Roupas" data-new="false">
+                    <div class="product-image"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80" alt="Calça masculina de alfaiataria em tom neutro" loading="lazy"><button class="favorite" type="button" aria-label="Adicionar Calça Atlas aos favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg></button><button class="quick-add" type="button" data-name="Calça Atlas">Adicionar à sacola</button></div>
+                    <div class="product-info"><h3 class="product-name">Calça Atlas</h3><p class="product-detail">Viscose e linho · Fendi</p><span class="price">R$ 279,00</span><span class="old-price">R$ 329,00</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="story" id="sobre">
+            <div class="story-image" role="img" aria-label="Visual masculino contemporâneo em tons naturais"></div>
+            <div class="story-copy"><p class="eyebrow">A essência Vyron</p><h2>Moda masculina com mais intenção.</h2><p>Acreditamos em escolhas que fazem sentido: bons materiais, caimento confortável e peças versáteis para acompanhar você em todos os momentos.</p><a class="text-link" href="#colecao">Conheça nossa coleção</a></div>
+        </section>
+
+        <section class="newsletter" aria-labelledby="newsletter-title">
+            <p class="eyebrow">A Vyron no seu feed</p>
+            <h2 id="newsletter-title">Receba os próximos drops.</h2>
+            <p>Novidades, referências e um presente especial na primeira compra.</p>
+            <form class="newsletter-form" id="newsletter-form"><label for="email" class="visually-hidden" hidden>Seu e-mail</label><input id="email" name="email" type="email" placeholder="Seu melhor e-mail" required><button type="submit">Quero receber</button></form>
+            <div class="form-message" id="form-message" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand"><strong>VYRON</strong><p>Moda masculina para vestir com intenção. Peças essenciais, feitas para acompanhar você.</p></div>
+        <div><h3>Atendimento</h3><div class="footer-links"><a href="mailto:contato@vyron.com.br">Fale com a gente</a><a href="#sobre">Envios e trocas</a><a href="#sobre">Dúvidas frequentes</a></div></div>
+        <div><h3>Explore</h3><div class="footer-links"><a href="#colecao">Novidades</a><a href="#colecao">Roupas</a><a href="#colecao">Acessórios</a></div></div>
+        <div><h3>Encontre a Vyron</h3><div class="footer-links"><a href="#inicio">Instagram</a><a href="#inicio">Pinterest</a></div></div>
+        <div class="copyright">© 2026 Vyron. Feito com cuidado, para durar.</div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const revealTargets = document.querySelectorAll(".hero-copy, .hero-image, .benefit, .section-heading, .filter, .product, .story-image, .story-copy, .newsletter > *, .footer > *");
+
+        if ("IntersectionObserver" in window) {
+            document.documentElement.classList.add("reveal-ready");
+
+            revealTargets.forEach((target) => {
+                const siblingIndex = Array.from(target.parentElement.children).indexOf(target);
+                target.classList.add("reveal");
+                target.style.setProperty("--reveal-delay", `${Math.min(siblingIndex * 75, 225)}ms`);
+            });
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+
+            revealTargets.forEach((target) => revealObserver.observe(target));
+        }
+
+        const filterButtons = document.querySelectorAll(".filter");
+        const products = document.querySelectorAll(".product");
+        const bagCount = document.querySelector(".bag-count");
+        const toast = document.querySelector(".toast");
+        let itemCount = 0;
+        let toastTimer;
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add("visible");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("visible"), 2400);
+        }
+
+        function setFilter(category) {
+            filterButtons.forEach((button) => {
+                button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+            });
+            products.forEach((product) => {
+                const matches = category === "Todos"
+                    || (category === "Novidades" ? product.dataset.new === "true" : product.dataset.category === category);
+                product.hidden = !matches;
+            });
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener("click", () => setFilter(button.dataset.filter));
+        });
+
+        document.querySelectorAll("[data-category-link]").forEach((link) => {
+            link.addEventListener("click", () => setFilter(link.dataset.categoryLink));
+        });
+
+        document.querySelectorAll(".favorite").forEach((button) => {
+            button.addEventListener("click", () => {
+                const isFavorite = button.getAttribute("aria-pressed") === "true";
+                button.setAttribute("aria-pressed", String(!isFavorite));
+                showToast(isFavorite ? "Removido dos favoritos" : "Adicionado aos favoritos");
+            });
+        });
+
+        document.querySelectorAll(".quick-add").forEach((button) => {
+            button.addEventListener("click", () => {
+                itemCount += 1;
+                bagCount.textContent = itemCount;
+                showToast(`${button.dataset.name} adicionado à sacola`);
+            });
+        });
+
+        document.querySelector("#newsletter-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            document.querySelector("#form-message").textContent = "Pronto! Você está na lista Vyron.";
+            event.currentTarget.reset();
+        });
+    </script>
 </body>
 </html>
