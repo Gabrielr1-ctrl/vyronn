@@ -26,7 +26,7 @@
             <button class="icon-button" type="button" aria-label="Ver favoritos" title="Favoritos">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg>
             </button>
-            <button class="icon-button" type="button" aria-label="Sacola de compras" title="Sacola">
+            <button class="icon-button" id="open-cart" type="button" aria-label="Abrir sacola de compras" title="Sacola" aria-haspopup="dialog" aria-controls="cart-modal">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
                 <span class="bag-count" aria-live="polite">0</span>
             </button>
@@ -64,7 +64,7 @@
             </div>
             <div class="products" id="produtos">
                 <article class="product" data-category="Roupas" data-new="true">
-                    <div class="product-image"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Jaqueta masculina estruturada em tom terroso" loading="lazy"><span class="tag">Novo</span><button class="favorite" type="button" aria-label="Adicionar Jaqueta Serra aos favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg></button><button onclick="chamarWhats('Jaqueta Serra', this)" class="quick-add whatsapp-buy" type="button">Comprar pelo WhatsApp</button></div>
+                    <div class="product-image"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Jaqueta masculina estruturada em tom terroso" loading="lazy"><span class="tag">Novo</span><button class="add-to-bag" type="button" aria-label="Adicionar Jaqueta Serra à sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M12 12v5m-2.5-2.5h5"/></svg></button><button class="quick-add whatsapp-buy" type="button">Comprar pelo WhatsApp</button></div>
                     <div class="product-info"><h3 class="product-name">Jaqueta Serra</h3><p class="product-detail">Algodão encorpado · Terracota</p><span class="price">R$ 389,00</span></div>
                     <fieldset>
                         <legend>Escolha um tamanho</legend>
@@ -76,7 +76,7 @@
                     </fieldset>
                 </article>
                 <article class="product" data-category="Roupas" data-new="false">
-                    <div class="product-image"><img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80" alt="Camisa masculina clara de corte amplo" loading="lazy"><button class="favorite" type="button" aria-label="Adicionar Camisa Horizonte aos favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg></button><button onclick="chamarWhats('Camisa Horizonte', this)" class="quick-add whatsapp-buy" type="button">Comprar pelo WhatsApp</button></div>
+                    <div class="product-image"><img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80" alt="Camisa masculina clara de corte amplo" loading="lazy"><button class="add-to-bag" type="button" aria-label="Adicionar Camisa Horizonte à sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M12 12v5m-2.5-2.5h5"/></svg></button><button class="quick-add whatsapp-buy" type="button">Comprar pelo WhatsApp</button></div>
                     <div class="product-info"><h3 class="product-name">Camisa Horizonte</h3><p class="product-detail">Linho misto · Off-white</p><span class="price">R$ 249,00</span></div>
                     <fieldset>
                         <legend>Escolha um tamanho</legend>
@@ -88,7 +88,7 @@
                     </fieldset>
                 </article>
                 <article class="product" data-category="Acessórios" data-new="true">
-                    <div class="product-image"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Mochila masculina para o dia a dia" loading="lazy"><span class="tag">Novo</span><button class="favorite" type="button" aria-label="Adicionar Mochila Urbana aos favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg></button><button onclick="chamarWhats('Mochila Urbana', this)" class="quick-add whatsapp-buy" type="button">Comprar pelo WhatsApp</button></div>
+                    <div class="product-image"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Mochila masculina para o dia a dia" loading="lazy"><span class="tag">Novo</span><button class="add-to-bag" type="button" aria-label="Adicionar Mochila Urbana à sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M12 12v5m-2.5-2.5h5"/></svg></button><button class="quick-add whatsapp-buy" type="button">Comprar pelo WhatsApp</button></div>
                     <div class="product-info"><h3 class="product-name">Mochila Urbana</h3><p class="product-detail">Lona resistente · Verde oliva</p><span class="price">R$ 459,00</span></div>
                     <fieldset>
                         <legend>Escolha um tamanho</legend>
@@ -100,7 +100,7 @@
                     </fieldset>
                 </article>
                 <article class="product" data-category="Roupas" data-new="false">
-                    <div class="product-image"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80" alt="Calça masculina de alfaiataria em tom neutro" loading="lazy"><button class="favorite" type="button" aria-label="Adicionar Calça Atlas aos favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg></button><button onclick="chamarWhats('Calça Atlas', this)" class="quick-add whatsapp-buy" type="button">Comprar pelo WhatsApp</button></div>
+                    <div class="product-image"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80" alt="Calça masculina de alfaiataria em tom neutro" loading="lazy"><button class="add-to-bag" type="button" aria-label="Adicionar Calça Atlas à sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M12 12v5m-2.5-2.5h5"/></svg></button><button class="quick-add whatsapp-buy" type="button">Comprar pelo WhatsApp</button></div>
                     <div class="product-info"><h3 class="product-name">Calça Atlas</h3><p class="product-detail">Viscose e linho · Fendi</p><span class="price">R$ 279,00</span><span class="old-price">R$ 329,00</span></div>
                     <fieldset>
                         <legend>Escolha um tamanho</legend>
@@ -136,6 +136,18 @@
         <div class="copyright">© 2026 Vyron. Feito com cuidado, para durar.</div>
     </footer>
     <div class="toast" role="status" aria-live="polite"></div>
+    <dialog class="cart-modal" id="cart-modal" aria-labelledby="cart-title">
+        <div class="cart-modal-header">
+            <h2 id="cart-title">Sua sacola</h2>
+            <button class="cart-close" id="close-cart" type="button" aria-label="Fechar sacola">&times;</button>
+        </div>
+        <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+        <div class="cart-summary">
+            <span>Total do pedido</span>
+            <strong id="cart-total">R$ 0,00</strong>
+        </div>
+        <button class="cart-checkout" id="checkout-whatsapp" type="button" disabled>Finalizar compra pelo WhatsApp</button>
+    </dialog>
 
     <script src="script.js"></script>
 </body>
