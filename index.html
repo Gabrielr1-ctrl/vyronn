@@ -76,6 +76,12 @@
         .product-detail { margin: 5px 0 8px; color: var(--muted); font-size: 9px; }
         .price { font-size: 11px; font-weight: 600; }
         .old-price { margin-left: 6px; color: #999991; font-size: 10px; font-weight: 400; text-decoration: line-through; }
+        .product fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0 12px 14px; border: 0; }
+        .product fieldset legend { width: 100%; margin-bottom: 8px; padding: 0; color: var(--muted); font-size: 10px; }
+        .product fieldset input[type="radio"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+        .product fieldset input[type="radio"] + label { display: inline-grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; font-size: 11px; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
+        .product fieldset input[type="radio"]:checked + label { border-color: var(--ink); background: var(--ink); color: #fff; }
+        .product fieldset input[type="radio"]:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
         .story { display: grid; background: var(--ink); color: #f7f6f2; }
         .story-image { min-height: 310px; background: #d9d9d9 url("https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=85") center 38% / cover no-repeat; }
         .story-copy { padding: 40px 24px 45px; }
@@ -198,9 +204,9 @@
                     <fieldset>
                         <legend>Escolha um tamanho</legend>
                         
-                        <input type="radio" id="tam-pequeno" name="tamanho" value="P"><label for="tam-pequeno">P</label>
-                        <input type="radio" id="tam-medio" name="tamanho" value="M"><label for="tam-medio">M</label>
-                        <input type="radio" id="tam-grande" name="tamanho" value="G"><label for="tam-grande">G</label>
+                        <input type="radio" id="jaqueta-tamanho-p" name="tamanho-jaqueta" value="P"><label for="jaqueta-tamanho-p">P</label>
+                        <input type="radio" id="jaqueta-tamanho-m" name="tamanho-jaqueta" value="M"><label for="jaqueta-tamanho-m">M</label>
+                        <input type="radio" id="jaqueta-tamanho-g" name="tamanho-jaqueta" value="G"><label for="jaqueta-tamanho-g">G</label>
 
                     </fieldset>
                 </article>
@@ -210,9 +216,9 @@
                     <fieldset>
                         <legend>Escolha um tamanho</legend>
                         
-                        <input type="radio" id="tam-pequeno" name="tamanho" value="P" placeholder="P"><label for="tam-pequeno">P</label>
-                        <input type="radio" id="tam-medio" name="tamanho" value="M"><label for="tam-medio">M</label>
-                        <input type="radio" id="tam-grande" name="tamanho" value="G"><label for="tam-grande">G</label>
+                        <input type="radio" id="camisa-tamanho-p" name="tamanho-camisa" value="P" ><label for="camisa-tamanho-p">P</label>
+                        <input type="radio" id="camisa-tamanho-m" name="tamanho-camisa" value="M"><label for="camisa-tamanho-m">M</label>
+                        <input type="radio" id="camisa-tamanho-g" name="tamanho-camisa" value="G"><label for="camisa-tamanho-g">G</label>
                         
                     </fieldset>
                 </article>
@@ -222,9 +228,9 @@
                     <fieldset>
                         <legend>Escolha um tamanho</legend>
                         
-                        <input type="radio" id="tam-pequeno" name="tamanho" value="P"><label for="tam-pequeno">P</label>
-                        <input type="radio" id="tam-medio" name="tamanho" value="M"><label for="tam-medio">M</label>
-                        <input type="radio" id="tam-grande" name="tamanho" value="G"><label for="tam-grande">G</label>
+                        <input type="radio" id="mochila-tamanho-p" name="tamanho-mochila" value="P"><label for="mochila-tamanho-p">P</label>
+                        <input type="radio" id="mochila-tamanho-m" name="tamanho-mochila" value="M"><label for="mochila-tamanho-m">M</label>
+                        <input type="radio" id="mochila-tamanho-g" name="tamanho-mochila" value="G"><label for="mochila-tamanho-g">G</label>
                         
                     </fieldset>
                 </article>
@@ -234,9 +240,9 @@
                     <fieldset>
                         <legend>Escolha um tamanho</legend>
                         
-                        <input type="radio" id="tam-pequeno" name="tamanho" value="P"><label for="tam-pequeno">P</label>
-                        <input type="radio" id="tam-medio" name="tamanho" value="M"><label for="tam-medio">M</label>
-                        <input type="radio" id="tam-grande" name="tamanho" value="G"><label for="tam-grande">G</label>
+                        <input type="radio" id="calca-tamanho-p" name="tamanho-calca" value="P"><label for="calca-tamanho-p">P</label>
+                        <input type="radio" id="calca-tamanho-m" name="tamanho-calca" value="M"><label for="calca-tamanho-m">M</label>
+                        <input type="radio" id="calca-tamanho-g" name="tamanho-calca" value="G"><label for="calca-tamanho-g">G</label>
                         
                     </fieldset>
                 </article>
