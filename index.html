@@ -352,8 +352,14 @@
         });
 
         function chamarWhats(produto) {
+            const tamanhoSelecionado = document.querySelector(`input[name="tamanho-${produto.toLowerCase().replace(/\s+/g, '-')}"]:checked`);
+            if (!tamanhoSelecionado) {
+                alert("Por favor, selecione um tamanho antes de comprar.");
+                return;
+            }
+
             const numero = "5535992699883"; 
-            const mensagem = `Olá, gostaria de comprar o produto: ${produto}`;
+            const mensagem = `Olá, gostaria de comprar o produto: ${produto}, tamanho: ${tamanhoSelecionado.value}.`;
             const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
             window.open(url, "_blank");
         }
