@@ -30,11 +30,25 @@
         const cartTotal = document.querySelector("#cart-total");
         const checkoutButton = document.querySelector("#checkout-whatsapp");
         const toast = document.querySelector(".toast");
+        const productModal = document.querySelector("#product-modal");
+        const closeProductModalButton = document.querySelector("#close-product-modal");
+        const productModalName = document.querySelector("#product-modal-name");
+        const productModalCategory = document.querySelector("#product-modal-category");
+        const productModalDescription = document.querySelector("#product-modal-description");
+        const productModalPrice = document.querySelector("#product-modal-price");
+        const productModalSizes = document.querySelector("#product-modal-sizes");
+        const productModalCarouselInner = document.querySelector("#product-modal-carousel-inner");
+        const productModalCarouselIndicators = document.querySelector("#product-modal-carousel-indicators");
+        const productModalBuy = document.querySelector("#product-modal-buy");
+        const productModalBag = document.querySelector("#product-modal-bag");
+        let activeModalProduct = null;
         const itens = [];
         let toastTimer;
 
-        function showToast(message) {
+        function showToast(message, type = "success") {
             toast.textContent = message;
+            toast.classList.remove("success", "error");
+            toast.classList.add(type);
             toast.classList.add("visible");
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => toast.classList.remove("visible"), 2400);
@@ -59,12 +73,39 @@
             link.addEventListener("click", () => setFilter(link.dataset.categoryLink));
         });
 
-        document.querySelectorAll(".add-to-bag, .quick-add:not(.whatsapp-buy)").forEach((button) => {
-            button.addEventListener("click", () => adicionarItemNaSacola(button));
+        products.forEach((product) => {
+            product.setAttribute("tabindex", "0");
+            product.setAttribute("role", "button");
+            product.setAttribute("aria-label", `Ver detalhes de ${product.querySelector(".product-name").textContent.trim()}`);
+
+            product.addEventListener("click", (event) => {
+                if (event.target.closest("button, fieldset, a")) return;
+                abrirModalDoProduto(product);
+            });
+
+            product.addEventListener("keydown", (event) => {
+                if (event.target !== product) return;
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    abrirModalDoProduto(product);
+                }
+            });
         });
 
-        document.querySelectorAll(".whatsapp-buy").forEach((button) => {
-            button.addEventListener("click", () => comprarItemDiretoNoWhatsApp(button));
+        closeProductModalButton.addEventListener("click", () => productModal.close());
+
+        productModal.addEventListener("click", (event) => {
+            if (event.target === productModal) productModal.close();
+        });
+
+        productModalBuy.addEventListener("click", () => comprarProdutoDoModal());
+        productModalBag.addEventListener("click", () => adicionarProdutoDoModalNaSacola());
+
+        document.querySelectorAll(".add-to-bag, .whatsapp-buy").forEach((button) => {
+            button.addEventListener("click", (event) => {
+                event.stopPropagation();
+                abrirModalDoProduto(button.closest(".product"));
+            });
         });
 
         openCartButton.addEventListener("click", () => {
@@ -84,6 +125,137 @@
 
         checkoutButton.addEventListener("click", finalizarCompraWhatsApp);
 
+        function criarUrlDoSlide(imageUrl, crop) {
+            const url = new URL(imageUrl);
+            url.searchParams.set("w", "900");
+            url.searchParams.set("h", "1100");
+            url.searchParams.set("q", "85");
+            url.searchParams.set("crop", crop);
+            return url.toString();
+        }
+
+        function abrirModalDoProduto(product) {
+            activeModalProduct = product;
+            const name = product.querySelector(".product-name").textContent.trim();
+            const description = product.querySelector(".product-detail").textContent.trim();
+            const price = product.querySelector(".price").textContent.trim();
+            const image = product.querySelector(".product-image img");
+
+            productModalName.textContent = name;
+            productModalCategory.textContent = product.dataset.category;
+            productModalDescription.textContent = description;
+            productModalPrice.textContent = price;
+
+            const sizes = ["P", "M", "G"];
+            const modalName = `modal-tamanho-${name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}`;
+
+            productModalSizes.replaceChildren();
+            const legend = document.createElement("legend");
+            legend.textContent = "Escolha um tamanho";
+            productModalSizes.append(legend);
+
+            sizes.forEach((size, index) => {
+                const id = `${modalName}-${size.toLowerCase()}`;
+                const input = document.createElement("input");
+                input.type = "radio";
+                input.id = id;
+                input.name = modalName;
+                input.value = size;
+
+                const label = document.createElement("label");
+                label.htmlFor = id;
+                label.textContent = size;
+                productModalSizes.append(input, label);
+            });
+
+            const gallery = product.dataset.gallery
+                ? product.dataset.gallery.split("|").map((src) => src.trim()).filter(Boolean)
+                : [];
+            const slides = gallery.length > 0
+                ? gallery.map((src, index) => ({
+                    src,
+                    alt: index === 0 ? image.alt : `${name}, imagem ${index + 1}`
+                }))
+                : [
+                    { src: image.src, alt: image.alt },
+                    { src: image.src, alt: `${name} em detalhe` },
+                    { src: image.src, alt: `${name} em perspectiva` }
+                ];
+
+            productModalCarouselInner.replaceChildren();
+            productModalCarouselIndicators.replaceChildren();
+
+            slides.forEach((slide, index) => {
+                const item = document.createElement("div");
+                item.className = `carousel-item${index === 0 ? " active" : ""}`;
+                const slideImage = document.createElement("img");
+                slideImage.className = "d-block w-100";
+                slideImage.src = slide.src;
+                slideImage.alt = slide.alt;
+                item.append(slideImage);
+                productModalCarouselInner.append(item);
+
+                const indicator = document.createElement("button");
+                indicator.type = "button";
+                indicator.dataset.bsTarget = "#carouselProductModal";
+                indicator.dataset.bsSlideTo = String(index);
+                indicator.setAttribute("aria-label", `Slide ${index + 1}`);
+                if (index === 0) {
+                    indicator.className = "active";
+                    indicator.setAttribute("aria-current", "true");
+                }
+                productModalCarouselIndicators.append(indicator);
+            });
+
+            if (window.bootstrap) {
+                bootstrap.Carousel.getOrCreateInstance(document.querySelector("#carouselProductModal")).to(0);
+            }
+
+            productModal.showModal();
+        }
+
+        function obterTamanhoDoModal() {
+            return productModalSizes.querySelector('input[type="radio"]:checked');
+        }
+
+        function comprarProdutoDoModal() {
+            if (!activeModalProduct) return;
+            const selectedSize = obterTamanhoDoModal();
+            if (!selectedSize) {
+                showToast("Selecione um tamanho antes de comprar.");
+                return;
+            }
+
+            const name = productModalName.textContent.trim();
+            const price = productModalPrice.textContent.trim();
+            const mensagem = `Olá! Gostaria de comprar diretamente: ${name}, tamanho ${selectedSize.value}, preço ${price}.`;
+            const url = `https://wa.me/5535992699883?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        function adicionarProdutoDoModalNaSacola() {
+            if (!activeModalProduct) return;
+            const selectedSize = obterTamanhoDoModal();
+            if (!selectedSize) {
+                showToast("Item não adicionado: selecione um tamanho.", "error");
+                return;
+            }
+
+            const name = productModalName.textContent.trim();
+            const priceText = productModalPrice.textContent;
+            const price = Number(priceText.replace(/[^\d,]/g, "").replace(",", "."));
+            const existingItem = itens.find((item) => item.produto === name && item.tamanho === selectedSize.value);
+
+            if (existingItem) {
+                showToast(`Item não adicionado: ${name}, tamanho ${selectedSize.value}, já está na sacola.`, "error");
+                return;
+            }
+
+            itens.push({ produto: name, tamanho: selectedSize.value, preco: price, quantidade: 1 });
+            renderizarSacola();
+            showToast(`${name} foi adicionado à sacola.`, "success");
+        }
+
         document.querySelector("#newsletter-form").addEventListener("submit", (event) => {
             event.preventDefault();
             document.querySelector("#form-message").textContent = "Pronto! Você está na lista Vyron.";
@@ -95,7 +267,7 @@
             const selectedSize = product.querySelector('input[type="radio"]:checked');
 
             if (!selectedSize) {
-                showToast("Selecione um tamanho antes de adicionar à sacola.");
+                showToast("Item não adicionado: selecione um tamanho.", "error");
                 return;
             }
 
@@ -109,18 +281,19 @@
             const productName = product.querySelector(".product-name").textContent.trim();
             const existingItem = itens.find((item) => item.produto === productName && item.tamanho === selectedSize.value);
             if (existingItem) {
-                existingItem.quantidade += 1;
-            } else {
-                itens.push({
-                    produto: productName,
-                    tamanho: selectedSize.value,
-                    preco: price,
-                    quantidade: 1
-                });
+                showToast(`Item não adicionado: ${productName}, tamanho ${selectedSize.value}, já está na sacola.`, "error");
+                return;
             }
 
+            itens.push({
+                produto: productName,
+                tamanho: selectedSize.value,
+                preco: price,
+                quantidade: 1
+            });
+
             renderizarSacola();
-            showToast(`${productName} adicionado à sacola`);
+            showToast(`${productName} foi adicionado à sacola.`, "success");
         }
 
         function comprarItemDiretoNoWhatsApp(button) {
